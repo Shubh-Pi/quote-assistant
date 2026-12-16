@@ -1,9 +1,26 @@
+import sqlite3
+import time
+
 from flask import Flask, request, jsonify
+import requests
 
 from extract import extract
+from log import init_log, log_request
+from rag import answer_policy, get_chunk_vectors
 from shop import make_quote
 
 app = Flask(__name__)
+init_log()
+try:
+    get_chunk_vectors()
+except requests.RequestException:
+    pass
+
+FALLBACK = (
+    "I can help with prices and stock, and with questions about  "
+    "delivery, returns, payment and warranty."
+)
+
 
 @app.post("/ask")
 def ask():
@@ -13,16 +30,30 @@ def ask():
     if not isinstance(message, str) or not message.strip():
         return jsonify({"error": 'Send JSON like {"message": "Your question here"}'}), 400
     
-    data = extract(message)
-    if data is None:
-        return jsonify({"reply": "Sorry, I don't understand that. Could you rephrase?"})
+    started = time.perf_counter()
+    try:
+        data = extract(message)
+        if data is None:
+            route = "unreadable"
+            reply =  "Sorry, I don't understand that. Could you rephrase?"
+        else:
+            product = data.get("product")
+            if isinstance(product, str) and product.strip():
+                route = "quote"
+                reply = make_quote(product, data.get("qty"))
+            else:
+                policy_reply = answer_policy(message)
+                route = "policy" if policy_reply else "fallback"
+                reply = policy_reply or FALLBACK
+    except requests.RequestExceptionl:
+        return jsonify({"error": "The language model service is not available. Is Ollama running?"}), 503
+      
+    elapsed_ms = int((time.perf_counter() - started) * 1000)
+    try:
+        log_request(message, route, reply, elapsed_ms)
+    except sqlite3.Error:
+        pass
     
-    product = data.get("product")
-    if isinstance(product, str) and product.strip():
-        reply = make_quote(product, data.get("qty"))
-    else:
-        reply = "I can help with prices and stock. Which product are you looking for?"
-        
     return jsonify({"reply": reply})
 
 if __name__ == "__main__":

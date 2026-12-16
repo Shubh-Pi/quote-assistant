@@ -21,7 +21,7 @@ def parse_json(text):
 
 def extract(message, retries=1):
     for _ in range(retries + 1):
-        raw = llm(EXTRACT + message)
+        raw = llm(EXTRACT + message, max_tokens=60)
         try:
             data = parse_json(raw)
             if isinstance(data, dict) and "qty" in data:

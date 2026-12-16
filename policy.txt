@@ -1,0 +1,12 @@
+Delivery to Mumbai: delivery within Mumbai takes 2 to 3 working days.
+Delivery to other cities: delivery to other cities in India takes 5 to 7 working days.
+Delivery charges: delivery is free for orders above Rs. 50000. Below that, delivery costs Rs. 500.
+Returns: items can be returned within 7 days of delivery if they are unused and in the original packaging.
+Refunds: refunds are processed within 5 working days after we receive the returned item.
+Warranty on desks and chairs: standing desks and office chairs come with a 1 year warranty against manufacturing defects.
+Warranty on stands and monitors: laptop stands and monitors come with a 6 month warranty.
+Payment methods: we accept UPI, bank transfer and credit cards. 
+Cash on delivery: cash on delivery is not available.
+Support hours: support is available Monday to Saturday, 10 a.m. to 6 p.m. IST.
+Quote validity: a quote is valid for 7 days from the date it is created. 
+Prices: all prices include GST.
