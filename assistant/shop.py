@@ -1,6 +1,6 @@
 import sqlite3
 
-DB_PATH = "shop.db"
+from assistant.config import DB_PATH
 
 def singular(word):
     """Very small plural fix: chairs -> chair, office -> office."""

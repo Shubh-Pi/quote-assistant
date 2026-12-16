@@ -1,6 +1,10 @@
 import sqlite3
 
-db = sqlite3.connect("shop.db")
+from assitant.config import DATA_DIR, DB_PATH
+
+DATA_DIR.mkdir(exist_ok=True
+               )
+db = sqlite3.connect(DB_PATH)
 db.executescript("""
 DROP TABLE IF EXISTS quotes;
 DROP TABLE IF EXISTS products;

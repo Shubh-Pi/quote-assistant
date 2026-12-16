@@ -1,6 +1,6 @@
 import sqlite3
 
-DB_PATH = "shop.db"
+from assistant.config import DB_PATH
 
 def init_log(db_path=DB_PATH):
     db = sqlite3.connect(db_path)

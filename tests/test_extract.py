@@ -1,4 +1,4 @@
-from extract import extract
+from assistant.extract import extract
 
 TESTS = [
     ("Do you have 20 office chairs? What's the price?", "chair", 20),

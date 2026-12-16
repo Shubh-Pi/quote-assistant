@@ -1,4 +1,4 @@
-from shop import make_quote
+from assistant.shop import make_quote
 
 CASES = [
     ("office chairs", 20),

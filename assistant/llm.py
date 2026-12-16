@@ -1,6 +1,6 @@
 import requests
 
-MODEL = "qwen3:4b-instruct"
+from assistant.config import CHAT_MODEL, OLLAMA_URL
 
 def llm(prompt, temperature=0, max_tokens=None):
     options = {"temperature": temperature, "num_ctx": 2048}
@@ -9,7 +9,7 @@ def llm(prompt, temperature=0, max_tokens=None):
     r = requests.post(
         "http://127.0.0.1:11434/api/generate",
         json={
-            "model": MODEL, 
+            "model": CHAT_MODEL, 
             "prompt": prompt, 
             "stream": False,
             "keep_alive": "30m",

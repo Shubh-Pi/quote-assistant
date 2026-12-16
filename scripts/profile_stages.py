@@ -1,7 +1,7 @@
 import time
 
-from extract import extract
-from rag import retrieve, answer_policy
+from assistant.extract import extract
+from assistant.rag import retrieve, answer_policy
 
 QUESTION = "How long does the delivery take?"
 

@@ -1,4 +1,4 @@
-from rag import retrieve
+from assistant.rag import retrieve
 
 TESTS = [
     ("How long does delivery take?", "within Mumbai"),

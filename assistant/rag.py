@@ -1,14 +1,13 @@
-from pathlib import Path
+import time
 
 import numpy as np
 import requests
 
-from llm import llm
+from assistant.config import EMBED_MODEL, OLLAMA_URL, POLICY_FILE
+from assistant.llm import llm
 
-EMDED_MODEL = "nomic-embed-text"
 MIN_SCORE = 0.70
 
-POLICY_FILE = Path(__file__).with_name("policy.txt")
 CHUNKS = [line.strip() for line in POLICY_FILE.read_text(encoding="utf-8").splitlines() if line.strip()]
 _chunk_vectors = None
 
@@ -17,7 +16,7 @@ def embed(texts, attempts=3):
     for attempt in range(attempts):
         r = requests.post(
             "http://127.0.0.1:11434/api/embed",
-            json={"model": EMDED_MODEL, "input": texts, "keep_alive": "30m"},
+            json={"model": EMBED_MODEL, "input": texts, "keep_alive": "30m"},
             timeout=120,
         )
         r.raise_for_status()

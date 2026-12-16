@@ -1,6 +1,8 @@
 import sqlite3
 
-db = sqlite3.connect("shop.db")
+from assistant.config import DB_PATH
+
+db = sqlite3.connect(DB_PATH)
 
 def show(title, sql):
     print(f"\n{title}")

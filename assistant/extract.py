@@ -1,5 +1,5 @@
 import json
-from llm import llm
+from assistant.llm import llm
 
 EXTRACT = """You extract order requests from customer messages.
 Return ONLY a JSON object with exactly two keys: "product" and "qty".

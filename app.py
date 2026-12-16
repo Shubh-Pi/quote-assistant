@@ -4,10 +4,10 @@ import time
 from flask import Flask, request, jsonify
 import requests
 
-from extract import extract
-from log import init_log, log_request
-from rag import answer_policy, get_chunk_vectors
-from shop import make_quote
+from assistant.extract import extract
+from assistant.log import init_log, log_request
+from assistant.rag import answer_policy, get_chunk_vectors
+from assistant.shop import make_quote
 
 app = Flask(__name__)
 init_log()
