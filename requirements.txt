@@ -1,3 +1,5 @@
 flask
 requests
 numpy
+google-genai
+python-dotenv

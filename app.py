@@ -8,12 +8,13 @@ from assistant.extract import extract
 from assistant.log import init_log, log_request
 from assistant.rag import answer_policy, get_chunk_vectors
 from assistant.shop import make_quote
+from assistant.llm import LLMError
 
 app = Flask(__name__)
 init_log()
 try:
     get_chunk_vectors()
-except requests.RequestException:
+except (requests.RequestException, LLMError):
     pass
 
 FALLBACK = (
@@ -45,7 +46,7 @@ def ask():
                 policy_reply = answer_policy(message)
                 route = "policy" if policy_reply else "fallback"
                 reply = policy_reply or FALLBACK
-    except requests.RequestExceptionl:
+    except (requests.RequestException, LLMError):
         return jsonify({"error": "The language model service is not available. Is Ollama running?"}), 503
       
     elapsed_ms = int((time.perf_counter() - started) * 1000)

@@ -4,7 +4,7 @@ import numpy as np
 import requests
 
 from assistant.config import EMBED_MODEL, OLLAMA_URL, POLICY_FILE
-from assistant.llm import llm
+from assistant.llm import LLMError, llm
 
 MIN_SCORE = 0.70
 
@@ -27,7 +27,7 @@ def embed(texts, attempts=3):
             return vectors / norms  # unit length, so dot product = cosine similarity
         last = data
         time.sleep(2)
-    raise RuntimeError(f"Unexpected embedding response after {attempts} tries: {str(last)[:300]}")
+    raise LLMError(f"Unexpected embedding response after {attempts} tries: {str(last)[:300]}")
 
 def get_chunk_vectors():
     global _chunk_vectors
